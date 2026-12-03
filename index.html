@@ -1,14 +1,610 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=Index.html">
-  <link rel="canonical" href="https://marianodags.github.io/Index.html">
-  <title>Mariano Daga-ang | Data &amp; Statistical Analyst</title>
-  <script>window.location.replace("Index.html");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariano Daga-ang | Data & Statistical Analyst</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vault: {
+                            navy: '#1E3A5F',
+                            navyHover: '#162D4A',
+                            gold: '#C49A2A',
+                            goldHover: '#B38A25',
+                            ivory: '#FFFDF7',
+                            surface: '#FFFFFF',
+                            gray: '#9CA3AF',
+                            border: '#E2DFD5',
+                            textDark: '#1E293B',
+                            textMuted: '#475569'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #FFFDF7;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-serif { font-family: 'DM Serif Display', serif; }
+        .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+        .vault-shadow-subtle {
+            box-shadow: 0px 1px 3px rgba(30, 41, 59, 0.04), 0px 1px 2px rgba(30, 41, 59, 0.02);
+        }
+        .vault-shadow-medium {
+            box-shadow: 0px 4px 8px rgba(30, 41, 59, 0.06), 0px 2px 4px rgba(30, 41, 59, 0.03);
+        }
+        .vault-border {
+            border: 1px solid #E2DFD5;
+        }
+        .vault-card {
+            background: #FFFFFF;
+            border: 1px solid #E2DFD5;
+            transition: all 0.3s ease;
+        }
+        .vault-card:hover {
+            border-color: #C49A2A;
+            box-shadow: 0px 12px 24px rgba(30, 41, 59, 0.04);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation underlines */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #C49A2A;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFFDF7; }
+        ::-webkit-scrollbar-thumb { background: #E2DFD5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+
+        .section-eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #C49A2A;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+    </style>
 </head>
-<body>
-  <p>Redirecting to the portfolio… <a href="Index.html">Open the portfolio</a>.</p>
+<body class="selection:bg-vault-navy selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-vault-ivory/90 backdrop-blur-md border-b border-vault-border">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded bg-vault-navy flex items-center justify-center text-vault-gold font-serif text-xl shadow-sm">MD</div>
+                <div>
+                    <span class="font-serif text-xl tracking-wide text-vault-navy">Mariano Daga-ang</span>
+                    <span class="hidden md:block text-[9px] uppercase font-mono text-vault-textMuted tracking-widest">Data & Statistical Analyst</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-vault-textMuted">
+                <a href="#about" class="nav-link hover:text-vault-navy transition-colors">About</a>
+                <a href="#skills" class="nav-link hover:text-vault-navy transition-colors">Skills</a>
+                <a href="#experience" class="nav-link hover:text-vault-navy transition-colors">Experience</a>
+                <a href="#projects" class="nav-link hover:text-vault-navy transition-colors">Projects</a>
+                <a href="#education" class="nav-link hover:text-vault-navy transition-colors">Education</a>
+                <a href="#contact" class="px-5 py-2.5 rounded bg-vault-navy text-vault-ivory hover:bg-vault-navyHover transition-all text-xs uppercase tracking-widest font-bold">Contact</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-vault-navy p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-vault-ivory border-b border-vault-border">
+            <div class="flex flex-col p-6 gap-4 text-sm font-medium">
+                <a href="#about" class="hover:text-vault-navy">About</a>
+                <a href="#skills" class="hover:text-vault-navy">Skills</a>
+                <a href="#experience" class="hover:text-vault-navy">Experience</a>
+                <a href="#projects" class="hover:text-vault-navy">Projects</a>
+                <a href="#education" class="hover:text-vault-navy">Education</a>
+                <a href="#contact" class="text-vault-gold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-40 pb-24 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1 space-y-8">
+                <div class="space-y-4">
+                    <div class="section-eyebrow">Professional Portfolio</div>
+                    <h1 class="text-5xl md:text-7xl font-serif text-vault-navy leading-tight">
+                        Mariano Jr Quitong Daga-ang
+                    </h1>
+                    <p class="text-xl md:text-2xl font-sans text-vault-textMuted font-light max-w-2xl">
+                        Data Analyst | Statistical Analyst | Software Development Engineer
+                    </p>
+                    <p class="text-lg italic text-vault-gold font-serif">
+                        "Turning Complex Data Into Meaningful Insights."
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#projects" class="px-8 py-4 bg-vault-navy text-vault-ivory rounded shadow-sm hover:bg-vault-navyHover transition-all flex items-center gap-2 uppercase tracking-widest text-xs font-bold">
+                        View My Work <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="assets/documents/resume.pdf" class="px-8 py-4 border border-vault-navy text-vault-navy rounded hover:bg-vault-navy/5 transition-all flex items-center gap-2 uppercase tracking-widest text-xs font-bold">
+                        Download Resume <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-vault-gold text-vault-ivory rounded shadow-sm hover:bg-vault-goldHover transition-all flex items-center gap-2 uppercase tracking-widest text-xs font-bold">
+                        Contact Me <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2 text-vault-textMuted font-mono text-sm">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-vault-gold"></i>
+                    Dipolog City, Zamboanga del Norte, Philippines
+                </div>
+            </div>
+
+            <div class="w-full md:w-[400px] aspect-[4/5] bg-vault-surface border border-vault-border rounded-sm p-4 vault-shadow-medium relative">
+                <div class="w-full h-full bg-vault-ivory border border-vault-border flex items-center justify-center overflow-hidden relative">
+                    <!-- Profile image -->
+                    <img src="assets/images/mariano%20profile.jpg" alt="Mariano Daga-ang" class="absolute inset-0 object-cover w-full h-full">
+
+                    <!-- Profile image fallback (hidden if image loads) -->
+                    <div class="flex flex-col items-center gap-4 text-vault-gray">
+                        <i data-lucide="user" class="w-20 h-20 stroke-1"></i>
+                        <span class="font-mono text-[10px] uppercase tracking-widest">Professional Portrait</span>
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-vault-gold/10 -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-vault-surface border-y border-vault-border">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="section-eyebrow mb-6">About Me</div>
+            <h2 class="text-3xl md:text-4xl font-serif text-vault-navy mb-8">Professional Summary</h2>
+            <div class="space-y-6 text-lg leading-relaxed text-vault-textMuted">
+                <p>
+                    I am a Data Analyst with experience at the Philippine Statistics Authority supporting provincial economic analysis, administrative data management, statistical validation, and economic reporting.
+                </p>
+                <p>
+                    My work involves coordinating with 27 municipalities and cities and national agencies, preparing Provincial Product Accounts, analyzing sectoral performance, applying Philippine Standard Industrial Classification, and translating statistical findings into reports and presentations.
+                </p>
+                <p>
+                    With a background in Computer Engineering and previous experience in embedded software development, I bring together analytical thinking, technical knowledge, and data storytelling.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-vault-ivory">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-eyebrow mb-4">Core Competencies</div>
+                <h2 class="text-4xl font-serif text-vault-navy">Technical Skills</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Data Analysis -->
+                <div class="vault-card p-8 rounded-sm">
+                    <div class="w-12 h-12 bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-6 rounded">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-vault-navy mb-4">Data Analysis</h3>
+                    <ul class="space-y-3 text-vault-textMuted font-sans text-sm">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Microsoft Excel / Google Sheets</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> SQL / MySQL</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Google BigQuery</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Python (Basic)</li>
+                    </ul>
+                </div>
+
+                <!-- BI -->
+                <div class="vault-card p-8 rounded-sm">
+                    <div class="w-12 h-12 bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-6 rounded">
+                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-vault-navy mb-4">Business Intelligence</h3>
+                    <ul class="space-y-3 text-vault-textMuted font-sans text-sm">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Power BI</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Looker Studio</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Tableau</li>
+                    </ul>
+                </div>
+
+                <!-- Programming -->
+                <div class="vault-card p-8 rounded-sm">
+                    <div class="w-12 h-12 bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-6 rounded">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-vault-navy mb-4">Programming</h3>
+                    <ul class="space-y-3 text-vault-textMuted font-sans text-sm">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> C / C++</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Python</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Statistical Computing</li>
+                    </ul>
+                </div>
+
+                <!-- Embedded Software -->
+                <div class="vault-card p-8 rounded-sm lg:col-span-2">
+                    <div class="w-12 h-12 bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-6 rounded">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-vault-navy mb-4">Embedded Software Engineering</h3>
+                    <div class="grid grid-cols-2 gap-4 text-vault-textMuted font-sans text-sm">
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> AUTOSAR / EB tresos</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> MISRA-C / BARR-C</li>
+                        </ul>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> CAN / I2C / UART</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Microcontroller Interfaces</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="vault-card p-8 rounded-sm">
+                    <div class="w-12 h-12 bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-6 rounded">
+                        <i data-lucide="settings" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-vault-navy mb-4">Tools</h3>
+                    <ul class="space-y-3 text-vault-textMuted font-sans text-sm">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Git / Version Control</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Microsoft Office Suite</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-vault-gold rounded-full"></div> Outlook / Teams / Collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-vault-surface">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="section-eyebrow mb-4">Career Path</div>
+                <h2 class="text-4xl font-serif text-vault-navy">Professional Experience</h2>
+            </div>
+
+            <div class="space-y-12">
+                <!-- PSA -->
+                <div class="relative pl-8 border-l border-vault-border">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 bg-vault-gold rounded-full border-4 border-vault-surface"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-serif text-vault-navy uppercase tracking-wide">Philippine Statistics Authority</h3>
+                            <p class="text-vault-gold font-mono text-sm uppercase tracking-wider">Statistical Analyst | Provincial Product Accounts</p>
+                        </div>
+                        <div class="text-vault-textMuted font-mono text-sm mt-2 md:mt-0">
+                            January 2024 – Present
+                        </div>
+                    </div>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-vault-textMuted text-sm list-disc pl-4">
+                        <li>Coordination with 27 municipalities/cities and national agencies.</li>
+                        <li>Administrative data collection and validation.</li>
+                        <li>Data processing, transformation, and consolidation.</li>
+                        <li>PSIC classification & Industry-level estimation.</li>
+                        <li>Provincial GDP compilation & Growth analysis.</li>
+                        <li>Provincial Product Accounts reporting.</li>
+                        <li>Statistical infographics & Data visualization.</li>
+                        <li>Economic presentations and press releases.</li>
+                    </ul>
+                </div>
+
+                <!-- FPT -->
+                <div class="relative pl-8 border-l border-vault-border">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 bg-vault-gray rounded-full border-4 border-vault-surface"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-serif text-vault-navy uppercase tracking-wide">FPT Software Philippines Inc.</h3>
+                            <p class="text-vault-gold font-mono text-sm uppercase tracking-wider">Software Development Engineer</p>
+                        </div>
+                        <div class="text-vault-textMuted font-mono text-sm mt-2 md:mt-0">
+                            November 2022 – June 2023
+                        </div>
+                    </div>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-vault-textMuted text-sm list-disc pl-4">
+                        <li>Embedded C software development and testing.</li>
+                        <li>AUTOSAR-based requirements and Basic Software configuration.</li>
+                        <li>MISRA-C and BARR-C coding guidelines compliance.</li>
+                        <li>Microcontroller communication: CAN, I2C, UART.</li>
+                        <li>Git-based version control and code reviews.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-vault-ivory border-y border-vault-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="section-eyebrow mb-4">Portfolio</div>
+                <h2 class="text-4xl font-serif text-vault-navy">Featured Professional Areas</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="vault-card overflow-hidden rounded-sm flex flex-col">
+                    <div class="h-48 bg-vault-navy/10 flex items-center justify-center border-b border-vault-border overflow-hidden group">
+                        <i data-lucide="trending-up" class="w-12 h-12 text-vault-navy/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <span class="font-mono text-[10px] text-vault-gold uppercase tracking-[0.2em] mb-2">Economic Analysis</span>
+                        <h3 class="font-serif text-xl text-vault-navy mb-4">Provincial Product Accounts</h3>
+                        <p class="text-vault-textMuted text-sm leading-relaxed mb-6 flex-1">
+                            Compilation and analysis of provincial economic performance, coordinating across 27 municipalities to ensure data accuracy and institutional reliability.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">Excel</span>
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">PSIC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="vault-card overflow-hidden rounded-sm flex flex-col">
+                    <div class="h-48 bg-vault-navy/10 flex items-center justify-center border-b border-vault-border overflow-hidden group">
+                        <i data-lucide="calculator" class="w-12 h-12 text-vault-navy/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <span class="font-mono text-[10px] text-vault-gold uppercase tracking-[0.2em] mb-2">Statistical Modeling</span>
+                        <h3 class="font-serif text-xl text-vault-navy mb-4">Provincial GDP Estimation</h3>
+                        <p class="text-vault-textMuted text-sm leading-relaxed mb-6 flex-1">
+                            Technical estimation of industry-level revenue and value-added contributions to the provincial GDP using standardized statistical methodologies.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">Data Modeling</span>
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">GDP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="vault-card overflow-hidden rounded-sm flex flex-col">
+                    <div class="h-48 bg-vault-navy/10 flex items-center justify-center border-b border-vault-border overflow-hidden group">
+                        <i data-lucide="layout-dashboard" class="w-12 h-12 text-vault-navy/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <span class="font-mono text-[10px] text-vault-gold uppercase tracking-[0.2em] mb-2">Visual Storytelling</span>
+                        <h3 class="font-serif text-xl text-vault-navy mb-4">Economic Data Visualization</h3>
+                        <p class="text-vault-textMuted text-sm leading-relaxed mb-6 flex-1">
+                            Creating interactive dashboards and static reports that translate complex economic datasets into actionable insights for government stakeholders.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">Power BI</span>
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">Looker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="vault-card overflow-hidden rounded-sm flex flex-col">
+                    <div class="h-48 bg-vault-navy/10 flex items-center justify-center border-b border-vault-border overflow-hidden group">
+                        <i data-lucide="file-text" class="w-12 h-12 text-vault-navy/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <span class="font-mono text-[10px] text-vault-gold uppercase tracking-[0.2em] mb-2">Communications</span>
+                        <h3 class="font-serif text-xl text-vault-navy mb-4">Statistical Infographics</h3>
+                        <p class="text-vault-textMuted text-sm leading-relaxed mb-6 flex-1">
+                            Designing professional infographics and data communication materials for press releases and public dissemination of statistical findings.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">Reporting</span>
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">Viz</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="vault-card overflow-hidden rounded-sm flex flex-col">
+                    <div class="h-48 bg-vault-navy/10 flex items-center justify-center border-b border-vault-border overflow-hidden group">
+                        <i data-lucide="circuit-board" class="w-12 h-12 text-vault-navy/30 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <span class="font-mono text-[10px] text-vault-gold uppercase tracking-[0.2em] mb-2">Systems Engineering</span>
+                        <h3 class="font-serif text-xl text-vault-navy mb-4">Embedded Automotive Software</h3>
+                        <p class="text-vault-textMuted text-sm leading-relaxed mb-6 flex-1">
+                            Development of AUTOSAR-compliant embedded C software for automotive microcontrollers, emphasizing reliability and industry standards.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">C/C++</span>
+                            <span class="px-2 py-1 bg-vault-ivory border border-vault-border text-[10px] text-vault-textMuted font-mono uppercase">AUTOSAR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certification -->
+    <section id="education" class="py-24 bg-vault-surface">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <div class="section-eyebrow mb-6">Background</div>
+                <h2 class="text-3xl font-serif text-vault-navy mb-12">Academic Foundation</h2>
+
+                <div class="space-y-8">
+                    <div class="vault-border p-6 rounded-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-serif text-lg text-vault-navy">BS in Computer Engineering</h4>
+                            <span class="text-vault-textMuted font-mono text-[10px]">2021 – 2022</span>
+                        </div>
+                        <p class="text-vault-textMuted text-sm">Jose Rizal Memorial State University – Main Campus</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="vault-border p-4 rounded-sm">
+                            <div class="text-vault-gold font-mono text-[9px] uppercase mb-1">Senior High School</div>
+                            <p class="text-vault-textMuted text-xs font-medium">Dipolog Medical Center College Foundation Inc.</p>
+                        </div>
+                        <div class="vault-border p-4 rounded-sm">
+                            <div class="text-vault-gold font-mono text-[9px] uppercase mb-1">Junior High School</div>
+                            <p class="text-vault-textMuted text-xs font-medium">Alberto Q. Ubay Memorial Agro Tech Science High School</p>
+                        </div>
+                    </div>
+
+                    <div class="vault-border p-4 rounded-sm w-full">
+                        <div class="text-vault-gold font-mono text-[9px] uppercase mb-1">Elementary</div>
+                        <p class="text-vault-textMuted text-xs font-medium">Olingan South Elementary School</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-eyebrow mb-6">Expertise</div>
+                <h2 class="text-3xl font-serif text-vault-navy mb-12">Professional Certification</h2>
+
+                <div class="vault-card p-10 rounded-sm relative overflow-hidden bg-vault-navy text-vault-ivory border-none">
+                    <div class="absolute -right-12 -top-12 w-48 h-48 bg-vault-gold/10 rounded-full"></div>
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-20 h-20 bg-vault-ivory/10 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="award" class="w-10 h-10 text-vault-gold"></i>
+                        </div>
+                        <h4 class="text-2xl font-serif mb-2">Google Data Analytics</h4>
+                        <p class="text-vault-gray font-mono text-[10px] uppercase tracking-widest mb-8">Professional Certificate</p>
+                        <div class="px-6 py-2 border border-vault-gold text-vault-gold text-[10px] uppercase tracking-widest font-bold rounded-full">
+                            Completed
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-vault-ivory border-t border-vault-border">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="section-eyebrow mb-6">Inquiries</div>
+            <h2 class="text-4xl font-serif text-vault-navy mb-12">Get In Touch</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="mailto:mqdagaang@gmail.com" class="vault-card p-8 group">
+                    <div class="w-12 h-12 mx-auto bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-4 rounded group-hover:bg-vault-navy group-hover:text-vault-ivory transition-all">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-xs uppercase font-mono tracking-widest text-vault-gold mb-2">Email</p>
+                    <p class="text-vault-textMuted text-sm break-all">mqdagaang@gmail.com</p>
+                </a>
+
+                <div class="vault-card p-8">
+                    <div class="w-12 h-12 mx-auto bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-4 rounded">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-xs uppercase font-mono tracking-widest text-vault-gold mb-2">Location</p>
+                    <p class="text-vault-textMuted text-sm">Dipolog City, Philippines</p>
+                </div>
+
+                <div class="vault-card p-8 group">
+                    <div class="w-12 h-12 mx-auto bg-vault-navy/5 flex items-center justify-center text-vault-navy mb-4 rounded group-hover:bg-vault-navy group-hover:text-vault-ivory transition-all">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-xs uppercase font-mono tracking-widest text-vault-gold mb-2">LinkedIn</p>
+                    <p class="text-vault-textMuted text-sm">Mariano Q. Daga-ang Jr.</p>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-16 border-t border-vault-border">
+                <p class="text-vault-textMuted font-light italic text-lg max-w-2xl mx-auto">
+                    "I am available for collaboration on data-driven projects, statistical analysis, and economic research."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-vault-navy text-vault-ivory px-6 border-t border-vault-gold/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h3 class="font-serif text-2xl tracking-wide">Mariano Daga-ang</h3>
+                <p class="text-vault-gray font-mono text-[10px] uppercase tracking-widest mt-1">
+                    Data Analyst | Statistical Analyst | Software Development Engineer
+                </p>
+            </div>
+
+            <div class="text-vault-gray text-xs font-mono tracking-widest text-center md:text-right">
+                &copy; <span id="year"></span> MARIANO DAGA-ANG. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Sticky header background shift
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-vault-surface/95', 'shadow-sm');
+            } else {
+                nav.classList.remove('bg-vault-surface/95', 'shadow-sm');
+            }
+        });
+    </script>
 </body>
 </html>
